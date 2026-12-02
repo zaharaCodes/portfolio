@@ -1,30 +1,17 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import {
-  SiReact, SiJavascript, SiTailwindcss, SiHtml5,
-  SiNodedotjs, SiExpress, SiPython,
-  SiMongodb, SiPostgresql, SiFirebase,
-  SiGithub,
+  SiReact, SiHtml5, SiPython, SiC,
+  SiMongodb, SiTensorflow,
 } from 'react-icons/si';
-import { FiCode } from 'react-icons/fi';
 
 const allSkills = [
-  // Frontend
-  { name: "React.js",     icon: <SiReact />,       color: "#61DAFB" },
-  { name: "JavaScript",   icon: <SiJavascript />,  color: "#F7DF1E" },
-  { name: "Tailwind CSS", icon: <SiTailwindcss />, color: "#38BDF8" },
-  { name: "HTML/CSS",     icon: <SiHtml5 />,       color: "#E34F26" },
-  // Backend
-  { name: "Node.js",      icon: <SiNodedotjs />,   color: "#68A063" },
-  { name: "Express.js",   icon: <SiExpress />,     color: "#ffffff" },
-  { name: "Python",       icon: <SiPython />,      color: "#3776AB" },
-  { name: "REST APIs",    icon: <FiCode />,        color: "#FF6B6B" },
-  // Database
-  { name: "MongoDB",      icon: <SiMongodb />,     color: "#47A248" },
-  { name: "PostgreSQL",   icon: <SiPostgresql />,  color: "#336791" },
-  { name: "Firebase",     icon: <SiFirebase />,    color: "#FFCA28" },
-  // DevOps
-  { name: "Git/GitHub",   icon: <SiGithub />,      color: "#ffffff" },
+  { name: "Python",     icon: <SiPython />,     color: "#3776AB" },
+  { name: "C",          icon: <SiC />,          color: "#A8B9CC" },
+  { name: "HTML/CSS",   icon: <SiHtml5 />,      color: "#E34F26" },
+  { name: "React.js",   icon: <SiReact />,      color: "#61DAFB" },
+  { name: "AI/ML",      icon: <SiTensorflow />, color: "#FF6F00" },
+  { name: "MongoDB",    icon: <SiMongodb />,    color: "#47A248" },
 ];
 
 const Skills = () => {
@@ -34,7 +21,7 @@ const Skills = () => {
 
   return (
     <section id="skills" className="py-20 px-4 bg-gray-900/30">
-      <div className="max-w-4xl mx-auto" ref={ref}>
+      <div className="max-w-3xl mx-auto" ref={ref}>
 
         {/* Heading */}
         <motion.div
@@ -51,14 +38,12 @@ const Skills = () => {
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full mb-4" />
           <p className="text-gray-400 max-w-xl mx-auto">
-            Technologies I work with to build real, production-grade products
+            Technologies I work with
           </p>
         </motion.div>
 
         {/* Skills Grid */}
-        <motion.div
-          className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-4 gap-5"
-        >
+        <motion.div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
           {allSkills.map((skill, i) => (
             <motion.div
               key={skill.name}
