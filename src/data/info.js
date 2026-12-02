@@ -6,7 +6,10 @@ export const info = {
   linkedin: "https://linkedin.com/in/fathima-zahara525",
   location: "Hassan, Karnataka, India",
 
-    about: `I'm a 2026 Computer Science graduate who loves building AI-powered products. My CNN research on medicinal plant identification was presented at iCREATE 2025, and I've built a RAG app that answers questions from PDFs with page citations. I also have hands-on internship experience building a role-based complaint system with React, Node.js and MongoDB.`,
+      about: `I'm a 2026 Computer Science graduate from Malnad College of Engineering, Hassan. 
+  I like building AI projects and turning them into working apps. 
+  My CNN research on medicinal plant identification was presented at the iCREATE 2025 International Conference. 
+  I also have internship experience building a web app with React, Node.js and MongoDB.`,
 
   projects: [
     {

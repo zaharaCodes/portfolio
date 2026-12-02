@@ -71,7 +71,7 @@ const About = () => {
                 {info.about}
               </p>
               <div className="flex flex-wrap gap-3">
-                {['Problem Solver', 'Team Player', 'Fast Learner', 'Published Researcher', 'Open Source'].map((tag) => (
+                {['Problem Solver', 'Team Player', 'Fast Learner', 'Published Researcher'].map((tag) => (
                   <span
                     key={tag}
                     className="px-4 py-2 rounded-full bg-gray-800 border border-gray-700 text-gray-300 text-sm hover:border-blue-500 hover:text-blue-400 transition-all cursor-default"
@@ -84,7 +84,7 @@ const About = () => {
 
             <div className="grid grid-cols-2 gap-4">
               {[
-                { value: "5+", label: "Projects Built", color: "from-blue-500 to-cyan-500" },
+                { value: "8.01", label: "CGPA", color: "from-blue-500 to-cyan-500" },
                 { value: "1", label: "Research Published", color: "from-purple-500 to-pink-500" },
               ].map((stat, i) => (
                 <motion.div
@@ -101,28 +101,6 @@ const About = () => {
                   <div className="text-gray-400 text-sm">{stat.label}</div>
                 </motion.div>
               ))}
-
-              {/* Internship card — clean, no emoji */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ duration: 0.4, delay: 0.5 }}
-                whileHover={{ scale: 1.02, y: -4 }}
-                className="col-span-2 p-5 rounded-2xl bg-gray-900 border border-gray-800 hover:border-blue-500/30 transition-all"
-              >
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                  <span className="text-green-400 text-xs font-medium tracking-wide uppercase">
-                    Active
-                  </span>
-                </div>
-                <p className="text-white font-semibold text-sm">
-                  Full Stack Developer Intern — Vrishanksoft
-                </p>
-                <p className="text-gray-500 text-xs mt-1">
-                  Feb 2026 – Present
-                </p>
-              </motion.div>
             </div>
           </motion.div>
         )}
