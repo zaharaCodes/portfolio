@@ -296,23 +296,45 @@ const ProjectCard = ({ project, index, isInView, onClick }) => {
         transform: hovered ? 'translateY(-6px)' : 'translateY(0)',
       }}
     >
-      {/* Visual */}
+      {/* Visual: video plays here if the project has one, otherwise the icon */}
       <div style={{
         height: '180px', position: 'relative',
         background: `linear-gradient(135deg, ${project.color}25, #0f172a)`,
         overflow: 'hidden',
       }}>
-        <div style={{ position: 'absolute', inset: 0, opacity: 0.06, backgroundImage: `linear-gradient(${project.color} 1px, transparent 1px), linear-gradient(90deg, ${project.color} 1px, transparent 1px)`, backgroundSize: '24px 24px' }} />
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: `radial-gradient(circle at 40% 50%, ${project.color}40 0%, transparent 60%)` }} />
-        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <motion.div
-            animate={hovered ? { y: [-4, 4, -4] } : { y: 0 }}
-            transition={{ duration: 2, repeat: hovered ? Infinity : 0 }}
-            style={{ color: project.color, filter: hovered ? `drop-shadow(0 0 20px ${project.color})` : 'none', transition: 'filter 0.3s' }}
-          >
-            {React.cloneElement(projectVisuals[project.id], { size: 55 })}
-          </motion.div>
-        </div>
+        {project.video ? (
+          <>
+            <video
+              src={project.video}
+              muted
+              loop
+              autoPlay
+              playsInline
+              preload="auto"
+              style={{
+                position: 'absolute', inset: 0,
+                width: '100%', height: '100%',
+                objectFit: 'cover', objectPosition: 'top',
+                pointerEvents: 'none',
+              }}
+            />
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(15,23,42,0.55), transparent 50%)', pointerEvents: 'none' }} />
+          </>
+        ) : (
+          <>
+            <div style={{ position: 'absolute', inset: 0, opacity: 0.06, backgroundImage: `linear-gradient(${project.color} 1px, transparent 1px), linear-gradient(90deg, ${project.color} 1px, transparent 1px)`, backgroundSize: '24px 24px' }} />
+            <div style={{ position: 'absolute', inset: 0, backgroundImage: `radial-gradient(circle at 40% 50%, ${project.color}40 0%, transparent 60%)` }} />
+            <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <motion.div
+                animate={hovered ? { y: [-4, 4, -4] } : { y: 0 }}
+                transition={{ duration: 2, repeat: hovered ? Infinity : 0 }}
+                style={{ color: project.color, filter: hovered ? `drop-shadow(0 0 20px ${project.color})` : 'none', transition: 'filter 0.3s' }}
+              >
+                {React.cloneElement(projectVisuals[project.id], { size: 55 })}
+              </motion.div>
+            </div>
+          </>
+        )}
 
         {project.id === 5 && (
           <div style={{ position: 'absolute', top: 10, left: 10, padding: '3px 10px', borderRadius: '999px', background: `${project.color}25`, border: `1px solid ${project.color}60`, color: project.color, fontSize: '10px', fontWeight: 600 }}>
