@@ -64,42 +64,19 @@ const About = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="grid md:grid-cols-2 gap-12 items-center"
+            className="max-w-3xl mx-auto text-center"
           >
-            <div>
-              <p className="text-gray-300 text-lg leading-relaxed mb-8">
-                {info.about}
-              </p>
-              <div className="flex flex-wrap gap-3">
-                {['Problem Solver', 'Team Player', 'Fast Learner', 'Published Researcher'].map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-4 py-2 rounded-full bg-gray-800 border border-gray-700 text-gray-300 text-sm hover:border-blue-500 hover:text-blue-400 transition-all cursor-default"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { value: "8.01", label: "CGPA", color: "from-blue-500 to-cyan-500" },
-                { value: "1", label: "Research Published", color: "from-purple-500 to-pink-500" },
-              ].map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                  transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
-                  whileHover={{ scale: 1.05, y: -4 }}
-                  className="p-6 rounded-2xl bg-gray-900 border border-gray-800 hover:border-gray-600 transition-all text-center"
+            <p className="text-gray-300 text-lg leading-relaxed mb-8">
+              {info.about}
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {['Problem Solver', 'Team Player', 'Fast Learner'].map((tag) => (
+                <span
+                  key={tag}
+                  className="px-4 py-2 rounded-full bg-gray-800 border border-gray-700 text-gray-300 text-sm hover:border-blue-500 hover:text-blue-400 transition-all cursor-default"
                 >
-                  <div className={`text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r ${stat.color} mb-2`}>
-                    {stat.value}
-                  </div>
-                  <div className="text-gray-400 text-sm">{stat.label}</div>
-                </motion.div>
+                  {tag}
+                </span>
               ))}
             </div>
           </motion.div>
