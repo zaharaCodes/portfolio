@@ -1,16 +1,12 @@
 export const info = {
   name: "Fathima Zahara",
-  role: "Full Stack Developer",
   tagline: "I build things that live on the internet",
   email: "zaharafathima935@gmail.com",
   github: "https://github.com/zaharaCodes",
   linkedin: "https://linkedin.com/in/fathima-zahara525",
   location: "Hassan, Karnataka, India",
 
-  about: `I'm a Full Stack Developer and final-year CSE student (2026) who loves turning 
-  ideas into real, scalable web applications. I specialize in building end-to-end solutions — 
-  from pixel-perfect frontends to rock-solid backends — with a strong focus on AI-powered products, 
-  real-time systems, and clean architecture. I love clean code, good design, and solving problems that actually matter.`,
+    about: `I'm a 2026 Computer Science graduate who loves building AI-powered products. My CNN research on medicinal plant identification was presented at iCREATE 2025, and I've built a RAG app that answers questions from PDFs with page citations. I also have hands-on internship experience building a role-based complaint system with React, Node.js and MongoDB.`,
 
   projects: [
     {

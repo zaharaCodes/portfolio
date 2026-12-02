@@ -1,36 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { FiMail, FiArrowDown } from 'react-icons/fi';
 import { HiArrowRight } from 'react-icons/hi';
 import { info } from '../data/info';
 
-const roles = ['Full Stack Developer'];
-
 const Hero = () => {
-  const [text, setText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentRole = roles[0];
-    const speed = isDeleting ? 50 : 100;
-
-    const timer = setTimeout(() => {
-      if (!isDeleting) {
-        setText(currentRole.slice(0, text.length + 1));
-        if (text === currentRole) {
-          setTimeout(() => setIsDeleting(true), 2000);
-        }
-      } else {
-        setText(currentRole.slice(0, text.length - 1));
-        if (text === '') {
-          setIsDeleting(false);
-        }
-      }
-    }, speed);
-
-    return () => clearTimeout(timer);
-  }, [text, isDeleting]);
-
   const scrollToProjects = () => {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -84,7 +58,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-4 leading-tight"
+              className="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight"
             >
               Hi, I'm{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-600">
@@ -92,33 +66,22 @@ const Hero = () => {
               </span>
             </motion.h1>
 
-            {/* Typewriter */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-2xl md:text-3xl text-gray-400 font-light mb-6 h-10"
-            >
-              <span className="text-cyan-400 font-medium">{text}</span>
-              <span className="animate-pulse text-blue-400">|</span>
-            </motion.div>
-
             {/* Tagline */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
               className="text-gray-400 text-lg max-w-xl mb-8 leading-relaxed"
             >
-              {info.tagline} — I craft beautiful,
-              performant web experiences from frontend to backend.
+              {info.tagline} — I craft beautiful, performant web experiences
+              from frontend to backend.
             </motion.p>
 
-            {/* Buttons only — no social links */}
+            {/* Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
               className="flex flex-wrap gap-4 justify-center lg:justify-start"
             >
               <motion.button
@@ -154,9 +117,9 @@ const Hero = () => {
               <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 blur-2xl opacity-20 rounded-3xl"></div>
               <div className="relative w-64 h-[420px] md:w-72 md:h-[460px] rounded-3xl overflow-hidden border-4 border-blue-500/50 shadow-2xl shadow-blue-500/20 bg-gray-900">
                 <img
-                  src="/images/Fathima Zahara.jpg"
+                  src="/images/i1.jpeg"
                   alt={info.name}
-                  className="w-full h-full object-contain object-center"
+                  className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent pointer-events-none"></div>
               </div>
