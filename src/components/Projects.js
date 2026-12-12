@@ -40,6 +40,10 @@ const highlightIcons = {
   "Real-time image classification API": <BsCameraFill className="text-cyan-400 flex-shrink-0" size={15} />,
   "Confidence score output per species": <BsGraphUp className="text-green-400 flex-shrink-0" size={15} />,
   "Published at iCREATE 2025 Conference": <BsFileEarmarkMedical className="text-purple-400 flex-shrink-0" size={15} />,
+  "In-browser embeddings, no backend": <FiCpu className="text-cyan-400 flex-shrink-0" size={15} />,
+  "Answers with page citations": <BsFileEarmarkMedical className="text-green-400 flex-shrink-0" size={15} />,
+  "Streaming answers from Gemini or Claude": <BsRobot className="text-pink-400 flex-shrink-0" size={15} />,
+  "IndexedDB caching for instant reloads": <BsLightningChargeFill className="text-yellow-400 flex-shrink-0" size={15} />,
 };
 
 const projectVisuals = {
@@ -48,6 +52,7 @@ const projectVisuals = {
   3: <BsKanbanFill size={70} />,
   4: <BsHeartPulseFill size={70} />,
   5: <BsFlower1 size={70} />,
+  6: <BsFileEarmarkMedical size={70} />,
 };
 
 const DeploymentBadges = ({ project }) => {
@@ -192,12 +197,13 @@ const ProjectModal = ({ project, onClose }) => {
                   <BsCameraVideo size={12} /> Demo video coming soon
                 </span>
               </div>
-              {project.id === 5 && (
-                <div style={{ position: 'absolute', top: 14, left: 14, padding: '5px 12px', borderRadius: '999px', background: `${project.color}25`, border: `1px solid ${project.color}60`, color: project.color, fontSize: '11px', fontWeight: 600 }}>
-                  Research Published
-                </div>
-              )}
             </>
+          )}
+
+          {project.id === 5 && (
+            <div style={{ position: 'absolute', top: 14, left: 14, padding: '5px 12px', borderRadius: '999px', background: `${project.color}25`, border: `1px solid ${project.color}60`, color: project.color, fontSize: '11px', fontWeight: 600 }}>
+              Research Published
+            </div>
           )}
 
           {/* Close */}
@@ -234,7 +240,7 @@ const ProjectModal = ({ project, onClose }) => {
                 style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 18px', borderRadius: '12px', background: `linear-gradient(135deg, ${project.color}, ${project.color}cc)`, color: 'white', fontSize: '13px', fontWeight: 600, textDecoration: 'none' }}
                 whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <FiExternalLink size={14} />
-                {project.live.includes('github') ? 'View Code' : 'Live Demo'}
+                {project.live.includes('github.com') ? 'View Code' : 'Live Demo'}
               </motion.a>
             </div>
           </div>
